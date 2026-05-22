@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background: #000;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    width: 100%;
+    background: #000;
+    padding: 12px;
+    display: grid;
+    grid-auto-rows: minmax(100px, auto);
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1.2fr 0.9fr 0.6fr 0.7fr;
+    grid-template-areas:
+        "top-left top-left top-right"
+        "middle-left center right"
+        "middle-left bottom-middle right"
+        "bottom-left bottom-middle right"
+    ;
+    gap: 12px;
+}
+
+/* @media (max-width: 900px){
+    main{
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto auto auto;
+
+        grid-template-areas:
+        "top-left top-right"
+        "middle-left center"
+        "right right"
+        "bottom-left bottom-middle";
+    }
+} */
+
+@media (max-width: 600px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        /* "top-left "
+        "top-right"
+        "middle-left"
+        "center"
+        "right"
+        "bottom-left"
+        "bottom-middle" */
+        grid-template-areas:
+            "top-left top-left"
+            "top-right middle-left"
+            "center right"
+            "bottom-left right"
+            "bottom-middle bottom-middle"
+
+        ;
+    }
+}
+
+.top-left {
+    grid-area: top-left;
+    background-color: #ff6b6b;
+    border-radius: 12px;
+}
+
+.top-right {
+    grid-area: top-right;
+    background-color: #0f6b5a;
+    border-radius: 12px;
+}
+
+.middle-left {
+    grid-area: middle-left;
+    background-color: #ffe66d;
+    border-radius: 12px;
+}
+
+.center {
+    grid-area: center;
+    background-color: #f7f3ef;
+    border-radius: 12px;
+}
+
+.right {
+    grid-area: right;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.bottom-left {
+    grid-area: bottom-left;
+    background-color: #2b2b2b;
+    border-radius: 12px;
+}
+
+.bottom-middle {
+    grid-area: bottom-middle;
+    background-color: #263d3a;
+    border-radius: 12px;
+}
+
+/* Card inner styling */
+.card {
+    height: 100%;
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #0b0b0b;
+    border-radius: 12px;
+}
+
+.card.small {
+    padding: 12px
+}
+
+.card.logo .logo-box {
+    background: #fff;
+    color: #e53935;
+    font-weight: 700;
+    padding: 20px 36px;
+    border-radius: 10px;
+    font-size: 28px;
+}
+
+.hero {
+    font-size: 36px;
+    line-height: 0.9;
+    text-align: left;
+    color: #062d26
+}
+
+.hero .strong {
+    display: inline-block;
+    margin-left: 6px;
+    color: #0b6b53
+}
+
+.hero .muted {
+    display: block;
+    font-size: 18px;
+    color: #333;
+    margin-top: 6px
+}
+
+.icon {
+    font-size: 34px
+}
+
+.badge {
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-weight: 700
+}
+
+.badge .date {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+    font-weight: 400
+}
+
+.cta {
+    color: #b21b1b;
+    margin: 0;
+    text-align: center
+}
+
+.sub {
+    color: #c0392b;
+    margin-top: 8px
+}
+
+.chat {
+    color: #fff;
+    padding: 16px;
+    text-align: left
+}
+
+.chat .small {
+    opacity: 0.9
+}
+
+.chat .reply {
+    background: #0f6b5a;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 8px;
+    color: #fff;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #0f6b5abc;
+        transition:
+            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.35s ease;
+        transform: scale(1.04);
+
+    }
+}
+
+.gallery .thumb {
+    font-size: 36px
+}
+
+/* Adjust text colors for dark cards */
+.top-right .card,
+.bottom-middle .card,
+.bottom-left .card {
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        font-size: 28px
+    }
+
+    .card {
+        padding: 12px
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        font-size: 22px
+    }
+
+    .card {
+        padding: 10px
+    }
+
+    .card .logo-box {
+        font-size: 20px;
+        padding: 14px 22px
+    }
+}
